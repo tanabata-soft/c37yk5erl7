@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-06",
   "works": [
     {
       "orderNo": "order-0001",
@@ -368,11 +368,11 @@
       "orderNo": "order-0042",
       "title": "静かな綻び ― ホラー短編厳選五作品コレクション",
       "author": "双葉 湊",
-      "status": "制作中",
-      "publishedDate": null,
+      "status": "試作完了",
+      "publishedDate": "2026-12-06",
       "description": "日常の記録が静かに裏返る、双葉 湊のホラー短編厳選五作品コレクション。",
       "url": "https://books-trial.tanabataworks.com/d/2c84ccc6e93c67c36f17203adc01afa7/",
-      "cover": null,
+      "cover": "covers/order-0042.webp",
       "coverSource": "https://books-trial.tanabataworks.com/d/2c84ccc6e93c67c36f17203adc01afa7/book/cover-art.webp"
     }
   ]

@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#17130e;color:#f3e9d2}
+header{position:sticky;top:0;background:#17130e;z-index:5;padding:14px 16px 10px;border-bottom:1px solid #3a3226}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}h1{font-size:20px;margin:0}.sub{margin:4px 0 0;color:#cbbd9d;font-size:13px}
+button{background:#c9a86a;color:#17130e;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+#updateMsg{min-height:1.2em;font-size:13px;color:#e8d9ae;margin:8px 0 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.controls input,.controls select{width:100%;padding:10px;border-radius:10px;border:1px solid #4a4030;background:#241e16;color:#f3e9d2;font-size:14px}.controls input{grid-column:1/-1}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:16px;max-width:1200px;margin:0 auto}
+.card{display:flex;gap:12px;background:#241e16;border:1px solid #3a3226;border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+.card img{width:92px;height:138px;object-fit:cover;border-radius:8px;background:#333;flex:none}
+.card h2{font-size:15px;margin:0 0 6px;line-height:1.4}.meta{font-size:12px;color:#cbbd9d;margin:2px 0}.desc{font-size:13px;line-height:1.55;color:#e6dbc2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.open{display:inline-block;margin-top:8px;background:#c9a86a;color:#17130e;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none}
+dialog{background:#241e16;color:#f3e9d2;border:1px solid #4a4030;border-radius:16px;max-width:min(560px,92vw);padding:20px}dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{width:150px;border-radius:10px}#closeDetail{float:right}
+footer{padding:16px;color:#9d8f71;font-size:12px;text-align:center}#empty{text-align:center;color:#cbbd9d;padding:24px}
+@media(max-width:560px){main{grid-template-columns:1fr;padding:12px}.card img{width:76px;height:114px}}

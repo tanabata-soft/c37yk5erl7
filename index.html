@@ -18,7 +18,7 @@
 </head>
 <body>
 <header>
-  <div class="head-row"><div><h1>books-trial 作品一覧</h1><p class="sub">サウンド単行本・試作 <span id="count"></span></p></div>
+  <div class="head-row"><div><h1>books-trial 作品一覧</h1><p class="sub">サウンド単行本・試作 <span id="appVersion"></span> <span id="count"></span></p></div>
   <button id="updateBtn" type="button">↻ 更新</button></div>
   <p id="updateMsg" role="status" aria-live="polite"></p>
   <div class="controls">
@@ -35,8 +35,40 @@
 <main id="list" aria-live="polite"></main>
 <p id="empty" hidden>条件に合う作品がありません。</p>
 <dialog id="detail"><button id="closeDetail" type="button" aria-label="閉じる">×</button><div id="detailBody"></div></dialog>
-<footer>出典：サウンド単行本 オーダー台帳（catalog.json）／ オフライン時は前回取得したカタログを表示します。</footer>
+<footer>出典：サウンド単行本 オーダー台帳（catalog.json）／ オフライン時は前回取得したカタログを表示します。<br><span id="appVersionFooter"></span></footer>
+<script src="version.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+<script>
+// 自動更新: 起動時と画面復帰時に新しい Service Worker を確認し、
+// 新版が有効化されたら一度だけ再読み込みして表示を切り替える。
+// 初回インストール時（controller が無かった場合）は再読み込みしない。
+if('serviceWorker' in navigator){
+  let hadController=!!navigator.serviceWorker.controller;
+  let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    // 初回インストール時の controller 付与では再読み込みせず、次回以降の交代を更新として扱う
+    if(!hadController){hadController=true;return;}
+    if(reloading)return;
+    // 万一の無限リロード防止: 直近10秒以内に更新リロード済みなら繰り返さない
+    try{const last=+sessionStorage.getItem('swUpdateReloadAt')||0;
+      if(Date.now()-last<10000)return;
+      sessionStorage.setItem('swUpdateReloadAt',String(Date.now()));}catch(e){}
+    reloading=true;
+    const msg=document.getElementById('updateMsg');
+    if(msg)msg.textContent='新しい版に更新しています…';
+    setTimeout(()=>location.reload(),600);
+  });
+  addEventListener('load',async()=>{
+    try{
+      const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+      const check=()=>{reg.update().catch(()=>{});};
+      check();
+      document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='visible')check();
+      });
+    }catch(e){}
+  });
+}
+</script>
 </body>
 </html>

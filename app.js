@@ -33,4 +33,6 @@ $('updateBtn').addEventListener('click',async()=>{const btn=$('updateBtn');btn.d
   $('updateMsg').textContent=fresh.length?`${fresh.length}件の新しい作品を追加しました`:'新しい作品はありませんでした';}
  catch(e){$('updateMsg').textContent='更新を確認できませんでした（オフラインの可能性があります）。';}finally{btn.disabled=false;}});
 ['search','authorFilter','statusFilter','sort'].forEach(id=>$(id).addEventListener('input',render));
-$('closeDetail').addEventListener('click',()=>$('detail').close());load();
+$('closeDetail').addEventListener('click',()=>$('detail').close());
+if(self.APP_VERSION){$('appVersion').textContent='v'+self.APP_VERSION;$('appVersionFooter').textContent='books-trial 作品一覧 v'+self.APP_VERSION;}
+load();

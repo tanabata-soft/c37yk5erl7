@@ -330,6 +330,28 @@
       "url": "https://books-trial.tanabataworks.com/d/7187bbfdfea7b8e8c842fb8d392bdf97/",
       "cover": "covers/order-0038.webp",
       "coverSource": "https://books-trial.tanabataworks.com/d/7187bbfdfea7b8e8c842fb8d392bdf97/book/cover-art.webp"
+    },
+    {
+      "orderNo": "order-0039",
+      "title": "境界の目盛り ―異ジャンル短編五選―",
+      "author": "双葉 湊",
+      "status": "制作中",
+      "publishedDate": null,
+      "description": "異ジャンル短編五選。試作・納品なし（制作中）。",
+      "url": "https://books-trial.tanabataworks.com/d/9ec8c5f7754ddb04ed1eae8d548a3a73/",
+      "cover": null,
+      "coverSource": "https://books-trial.tanabataworks.com/d/9ec8c5f7754ddb04ed1eae8d548a3a73/book/cover-art.webp"
+    },
+    {
+      "orderNo": "order-0040",
+      "title": "見えない目盛り ― 五ジャンル短編厳選コレクション",
+      "author": "双葉 湊",
+      "status": "制作中",
+      "publishedDate": null,
+      "description": "五ジャンル短編厳選コレクション・全5篇14,345字。試作・納品なし（制作中）。",
+      "url": "https://books-trial.tanabataworks.com/d/fe02d9edd53d4dd4369adabe9037512c/",
+      "cover": null,
+      "coverSource": "https://books-trial.tanabataworks.com/d/fe02d9edd53d4dd4369adabe9037512c/book/cover-art.webp"
     }
   ]
 }

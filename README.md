@@ -13,7 +13,7 @@ books-trial.tanabataworks.com/d/ に公開中のサウンド単行本（試作�
 4. このリポジトリの `catalog.json` の `works` へスタブ行を追加して push する：
    - `orderNo`・`title`・`author` は確定値、`status` は `制作中`、`url` は上記の確定URL
    - `publishedDate` は `null`、`cover` は `null`、`coverSource` は `<確定URL>book/cover-art.webp`、`description` は暫定でよい
-5. スタブ作品はアプリで「制作中・公開準備中」バッジ＋表紙プレースホルダで表示され、リンクは確定URLのまま付きます（遷移先がまだ空／404でもよい旨を明記）。
+5. スタブ作品（採番とトークンのみ作成済み）はアプリで「作成中」バッジ＋表紙プレースホルダで表示され、リンクは確定URLのまま付きます（遷移先がまだ空／404でもよい旨を明記）。
 
 ### 試作公開時
 1. **新しいトークンを作らない。** 採番時に確定したトークンで R2 バケット `stb-trial` の `d/<token>/` へ公開する。

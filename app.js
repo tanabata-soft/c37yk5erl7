@@ -4,10 +4,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // URLは採番時に確定済みだが、リンク先はまだ公開されていない（空／404でもよい）。
 const isStub=w=>!w.cover&&!w.publishedDate;
 function keyDate(w){return w.publishedDate||''}
-function sorted(list){const s=$('sort').value;const a=[...list];const byOrder=(x,y)=>x.orderNo.localeCompare(y.orderNo);
- if(s==='newest')a.sort((x,y)=>keyDate(y).localeCompare(keyDate(x))||y.orderNo.localeCompare(x.orderNo));
+function sorted(list){const s0=$('sort').value;const s=['order-desc','order-asc','order','newest','oldest','title','author'].includes(s0)?s0:'order-desc';const a=[...list];const byOrder=(x,y)=>x.orderNo.localeCompare(y.orderNo);
+ if(s==='order-asc'||s==='order')a.sort(byOrder);
+ else if(s==='newest')a.sort((x,y)=>keyDate(y).localeCompare(keyDate(x))||y.orderNo.localeCompare(x.orderNo));
  else if(s==='oldest')a.sort((x,y)=>keyDate(x).localeCompare(keyDate(y))||byOrder(x,y));
- else if(s==='order')a.sort(byOrder);
+ else if(s==='order-desc')a.sort((x,y)=>y.orderNo.localeCompare(x.orderNo));
  else if(s==='title')a.sort((x,y)=>x.title.localeCompare(y.title,'ja')||byOrder(x,y));
  else if(s==='author')a.sort((x,y)=>x.author.localeCompare(y.author,'ja')||y.orderNo.localeCompare(x.orderNo));
  return a;}

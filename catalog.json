@@ -346,11 +346,11 @@
       "orderNo": "order-0040",
       "title": "見えない目盛り ― 五ジャンル短編厳選コレクション",
       "author": "双葉 湊",
-      "status": "制作中",
-      "publishedDate": null,
-      "description": "五ジャンル短編厳選コレクション・全5篇14,345字。試作・納品なし（制作中）。",
+      "status": "試作完了",
+      "publishedDate": "2026-12-05",
+      "description": "五ジャンル短編集・全5篇・実測14,345字・朗読約45.1分。試作のため納品なし。",
       "url": "https://books-trial.tanabataworks.com/d/fe02d9edd53d4dd4369adabe9037512c/",
-      "cover": null,
+      "cover": "covers/order-0040.webp",
       "coverSource": "https://books-trial.tanabataworks.com/d/fe02d9edd53d4dd4369adabe9037512c/book/cover-art.webp"
     },
     {
